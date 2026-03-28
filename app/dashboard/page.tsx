@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useSession } from "next-auth/react"
 import { ArrowRight, Mic, TrendingUp, Clock, Target } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -30,8 +31,11 @@ function cn(...classes: (string | boolean | undefined)[]) {
 }
 
 export default function DashboardPage() {
+  const { data: session } = useSession()
   const [history, setHistory] = useState<InterviewSession[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  
+  const userName = session?.user?.name || "User"
 
   useEffect(() => {
     async function fetchHistory() {
@@ -71,7 +75,7 @@ export default function DashboardPage() {
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-foreground">Welcome back, Alex</h1>
+          <h1 className="text-2xl font-bold text-foreground">Welcome back, {userName}</h1>
           <p className="text-muted-foreground">
             {"You're making great progress. Keep practicing to improve your skills!"}
           </p>
