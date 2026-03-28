@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String            @id @default(cuid())
+  name           String
+  email          String            @unique
+  passwordHash   String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  sessions       InterviewSession[]
+  resumeUploads  ResumeUpload[]
+}
+
+model InterviewSession {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date              DateTime @default(now())
+  score             Int
+  confidenceLevel   Int
+  duration          Int
+  questionsAnswered Int
+  fillerWordCount   Int
+  speakingSpeed     Int
+  createdAt         DateTime @default(now())
+}
+
+model ResumeUpload {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fileName   String
+  uploadedAt DateTime @default(now())
+  textContent String?
+}

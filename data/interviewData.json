@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2026-03-27",
+    "confidenceScore": 78,
+    "fillerWords": 4,
+    "speakingSpeed": 145,
+    "sentiment": "positive",
+    "questionsAnswered": 5
+  },
+  {
+    "date": "2026-03-25",
+    "confidenceScore": 72,
+    "fillerWords": 7,
+    "speakingSpeed": 158,
+    "sentiment": "neutral",
+    "questionsAnswered": 4
+  }
+]
