@@ -1,4 +1,5 @@
 import { Sidebar } from "@/components/dashboard/sidebar"
+import { ChatAssistant } from "@/components/dashboard/chat-assistant"
 
 export default function DashboardLayout({
   children,
@@ -8,9 +9,10 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen bg-background">
       <Sidebar />
-      <main className="lg:pl-64">
+      <main className="lg:pl-64 text-foreground bg-background">
         <div className="min-h-screen">{children}</div>
       </main>
+      <ChatAssistant />
     </div>
   )
 }
